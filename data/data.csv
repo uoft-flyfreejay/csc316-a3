@@ -1,0 +1,58 @@
+Timestamp (YYYY-MM-DD HH:MM),Type of Drink,Taste,Amount (ml),Place,Activity before drinking,Temperature in (°C),Mood,Cup used,Colour
+7/1/2026 10:01,Water,Mundane,550,My kitchen,Sleeping,25,Tired,Aluminum mug,Clear
+7/1/2026 10:53,Arizona Green Tea,Sweet,200,My kitchen,Eating breakfast,5,Full,Plastic small cup,Light orange
+7/1/2026 12:42,Water,Mundane,550,My room,Homework,60,Bored,Aluminum mug,Clear
+7/1/2026,Honey Mandarin Tea,Slightly sour,500,My room,Playing video game,70,Excited,Aluminum mug,Orange
+7/1/2026 14:06,Water,Mundane,500,My room,Reading,60,Tired,Aluminum mug,Clear
+7/1/2026 16:09,Water,Mundane,500,My room,Watching lecture,60,Bored,Aluminum mug,Clear
+7/1/2026 18:55,Water,Mundane,500,My room,Eating dinner,30,Happy,Aluminum mug,Clear
+7/1/2026 20:30,Milk,Creamy,250,My kitchen,Homework,45,Bored,Glass cup,White
+7/1/2026 21:02,Berry Smoothie,Sweet and Sour,300,My room,Playing video game,10,Sleepy,Glass cup,Purple
+8/1/2026 9:36,Water,Mundane,550,My kitchen,Sleeping,25,Sleepy,Aluminum mug,Clear
+8/1/2026 10:01,Water,Mundane,600,My kitchen,Brushing teeth,30,In a rush,Aluminum mug,Clear
+8/1/2026 13:20,Plum juice,Sweet and Sour,400,Gyubee,Eating lunch,10,Full,Glass cup,Light brown
+8/1/2026 14:15,Water,Mundane,200,Bahen,Reading,15,Bored,Plastic bottle,Clear
+8/1/2026 15:30,Water,Mundane,200,MP103,Lecture,15,Bored,Plastic bottle,Clear
+8/1/2026 16:10,Water,Mundane,200,MP103,Lecture,15,Amused,Plastic bottle,Clear
+8/1/2026 17:15,Water,Mundane,200,SS1084,Lecture,15,Confused,Plastic bottle,Clear
+8/1/2026 18:34,Water,Mundane,200,SS1084,Lecture,15,Tired,Plastic bottle,Clear
+8/1/2026 19:50,Water,Mundane,150,Go train,Walking,15,Tired,Plastic bottle,Clear
+8/1/2026 20:45,Milk,Creamy,500,My kitchen,Walking,40,Tired,Glass cup,White
+8/1/2026 20:51,Water,Mundane,450,My room,Drinking milk,60,Tired,Aluminum mug,Clear
+9/1/2026 11:30,Water,Mundane,550,My kitchen,Sleeping,25,Sleepy,Aluminum mug,Clear
+9/1/2026 12:02,Water,Mundane,500,My kitchen,Eating breakfast,5,Awakened,Aluminum mug,Clear
+9/1/2026 12:55,Water,Mundane,500,My room,Playing video game,60,Amused,Aluminum mug,Clear
+9/1/2026  14:36:00 PM,Honey Mandarin Tea,Slightly sour,500,My room,Watching lecture,70,Bored,Aluminum mug,Orange
+9/1/2026  16:07:00 PM,Water,Mundane,200,My room,Reading,40,Bored,Aluminum mug,Clear
+9/1/2026  18:23:00 PM,Water,Mundane,240,My kitchen,Eating dinner,5,Satisfied,Mug,Clear
+9/1/2026  19:00:00 PM,Water,Mundane,500,My kitchen,Shower,25,Satisfied,Aluminum mug,Clear
+10/1/2026,Water,Mundane,550,My kitchen,Sleeping,25,Tired,Aluminum mug,Clear
+10/1/2026 10:47,Water,Mundane,450,Gym,Workout,30,Fulfilled,Aluminum bottle,Clear
+10/1/2026 12:41,Coffee,Bitter,250,My room,Breakfast,80,Tired,Aluminum cup,Brown
+10/1/2026 14:31,Water,Mundane,500,My room,Homework,30,Tired,Aluminum mug,Clear
+10/1/2026 17:02,Water,Mundane,550,My kitchen,Playing video game,30,Amused,Aluminum mug,Clear
+10/1/2026,Water,Mundane,500,My room,Dinner,60,Full,Aluminum mug,Clear
+10/1/2026 21:02,Water,Mundane,500,My room,Playing video game,60,Sleepy,Aluminum mug,Clear
+12/1/2026 9:02,Water,Mundane,550,My kitchen,Sleeping,30,Sleepy,Aluminum mug,Clear
+12/1/2026 9:45,Coffee,Bitter,250,My room,Breakfast,80,Full,Aluminum mug,Brown
+12/1/2026 12:04,Water,Mundane,500,My room,Workout,30,Fulfilled,Aluminum mug,Clear
+12/1/2026 12:32,Water,Mundane,550,My room,Shower,5,Excited,Aluminum mug,Clear
+12/1/2026  13:32:00 PM,Water,Mundane,500,My room,Watching lecture,40,Bored,Aluminum cup,Clear
+12/1/2026  15:30:00 PM,Water,Mundane,400,My room,Homework,70,Bored,Aluminum cup,Clear
+12/1/2026 17:51,Water,Mundane,500,My room,Reading,30,Excited,Aluminum cup,Clear
+12/1/2026 19:20,Water,Mundane,500,My kitchen,Dinner,30,Satisfied,Aluminum cup,Clear
+15/1/2026 6:20:00 AM,Water,Mundane,600,My kitchen,Sleeping,20,Sleepy,Aluminum cup,Clear
+15/1/2026 7:03:00 AM,Coffee,Bitter,250,My room,Breakfast,80,Excited,Aluminum cup,Brown
+15/1/2026 11:15:00 AM,Water,Mundane,500,My room,Homework,30,Bored,Aluminum cup,Clear
+15/1/2026 13:26,Water,Mundane,250,Go train,Commuting,25,Tired,Water bottle,Clear
+15/1/2026 16:26,Water,Mundane,250,MP103,Lecture,25,Bored,Water bottle,Clear
+15/1/2026 18:10,Water,Mundane,250,SS1084,Lecture,25,Sleepy,Water bottle,Clear
+15/1/2026 20:38,Water,Mundane,750,My kitchen,Shower,30,Tired,Aluminum cup ,Clear
+25/1/2026 10:38:00 AM,Water,Mundane,550,My kitchen,Sleeping,30,Sleepy,Aluminum cup ,Clear
+25/1/2026 11:04:00 AM,Coffee,Bitter,250,My room,Gaming,80,Excited,Aluminum cup ,Clear
+25/1/2026 13:02:00,Water,Mundane,550,My kitchen,Gaming,30,Tired,Aluminum cup ,Clear
+25/1/2026 13:30:00,Water,Mundane,500,My room,Homework,60,Bored,Aluminum cup,Clear
+25/1/2026 15:20:00,Water,Mundane,500,My room,Homework,30,Exhausted,Aluminum cup ,Clear
+25/1/2026 18:33:00,Water,Mundane,500,My room,Dinner,60,Full,Aluminum cup ,Clear
+25/1/2026 20:17:00,Water,Mundane,500,My room,Homework,40,Sleepy,Aluminum cup ,Clear
+25/1/2026 21:49:00,Water,Mundane,350,My kitchen,Gaming,60,Sleepy,Aluminum cup ,Clear
