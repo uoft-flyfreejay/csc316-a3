@@ -21,8 +21,9 @@
         </div>
 
         <div class="row">
+            
             <div class="col-md-3">
-                <div class="card mb-4">
+                <div class="card mb-4 shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title">Dynamic Filters</h5>
                         <div class="mb-3">
@@ -38,23 +39,23 @@
                         <div class="mb-3">
                             <label for="drink-filter" class="form-label">Drink Type:</label>
                             <select id="drink-filter" class="form-select">
-                                <option value="all">All Drinks</option>
-                                </select>
+                                <option value="all">All Drinks 🍹</option>
+                            </select>
                         </div>
 
                         <div class="mb-3">
                             <label for="mood-filter" class="form-label">Mood:</label>
                             <select id="mood-filter" class="form-select">
                                 <option value="all">All Moods</option>
-                                </select>
+                            </select>
                         </div>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card shadow-sm mb-4">
                     <div class="card-body">
                         <h5 class="card-title">Time Window Stats</h5>
-                        <p class="text-muted small">Brush over the chart to see details.</p>
+                        <p class="text-muted small">Drag over the chart to see total volume consumed!</p>
                         <h6>Total Volume:</h6>
                         <h3 id="brush-volume">0 ml</h3>
                         <div id="brush-details" class="mt-2 text-muted small">
@@ -63,55 +64,59 @@
                     </div>
                 </div>
 
-                <div class="card mt-4">
+                <div class="card shadow-sm">
                     <div class="card-body">
-                        <h5 class="card-title">Top 5 Drinks</h5>
-                        <table class="table table-sm table-borderless table-striped mt-2 mb-0">
-                            <thead>
-                                <tr class="border-bottom">
-                                    <th>Drink</th>
-                                    <th>Records</th>
-                                </tr>
-                            </thead>
-                            <tbody id="top5-drinks-body">
-                                </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="card mt-4">
-                    <div class="card-body">
-                        <h5 class="card-title">Top 5 Moods</h5>
-                        <table class="table table-sm table-borderless table-striped mt-2 mb-0">
-                            <thead>
-                                <tr class="border-bottom">
-                                    <th>Mood</th>
-                                    <th>Records</th>
-                                </tr>
-                            </thead>
-                            <tbody id="top5-moods-body">
-                                </tbody>
-                        </table>
+                        <h5 class="card-title">About This Dataset</h5>
+                        <p class="card-text small text-muted">
+                            This visualization explores nearly two months of my personal hydration habits. By logging every beverage I consumed from morning coffees and mid-lecture water breaks to late-night smoothies while gaming, I wanted to uncover how my drink choices correlate with both the time of day and my current mood. 
+                        </p>
                     </div>
                 </div>
             </div>
 
             <div class="col-md-9">
     
-                <div id="chart-area" class="border rounded bg-white shadow-sm" style="min-height: 500px; width: 100%;">
+                <div id="chart-area" class="border rounded bg-white shadow-sm mb-4" style="min-height: 500px; width: 100%;">
                 </div>
 
-                <div class="card mt-4 shadow-sm">
-                    <div class="card-body">
-                        <h4 class="card-title">About This Dataset</h4>
-                        <p class="card-text">
-                            This visualization explores nearly two months of my personal hydration habits. By meticulously logging every beverage I consumed—from morning coffees and mid-lecture water breaks to late-night smoothies while gaming—I wanted to uncover how my drink choices correlate with both the time of day and my current mood. 
-                        </p>
-                        <p class="card-text">
-                            The data captures not just fluid intake, but the context surrounding it. Whether I'm commuting on the GO Train, studying for computer science courses, or taking a break, this interactive dashboard reveals the daily patterns of what I drink and how I feel. Use the filters and brush tools above to highlight specific trends!
-                        </p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Top 5 Drinks</h5>
+                                <table class="table table-sm table-borderless table-striped mt-2 mb-0">
+                                    <thead>
+                                        <tr class="border-bottom">
+                                            <th>Drink</th>
+                                            <th>Records</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top5-drinks-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Top 5 Moods</h5>
+                                <table class="table table-sm table-borderless table-striped mt-2 mb-0">
+                                    <thead>
+                                        <tr class="border-bottom">
+                                            <th>Mood</th>
+                                            <th>Records</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top5-moods-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div> </div>
         </div>
-    </div>
     
 </div>
         </div>

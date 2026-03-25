@@ -1,4 +1,16 @@
 // js/main.js
+// Map your drink types to standard emojis
+const drinkEmojis = {
+    "Water": "💧",
+    "Coffee": "☕",
+    "Arizona Green Tea": "🔋", 
+    "Honey Mandarin Tea": "🍯", 
+    "Milk": "🥛", 
+    "Berry Smoothie": "🥤",
+    "Plum juice": "🧃"
+};
+const defaultEmoji = "🍹"; // Fallback for anything else
+
 
 const container = document.getElementById("chart-area");
 const containerWidth = container.clientWidth || 800;
@@ -107,7 +119,7 @@ d3.csv("data/drinking_data.csv").then(data => {
     
     // Add 'index' to the arguments here
     data.forEach((d, index) => {
-        d.id = index; // <--- NEW: Give every row a guaranteed unique ID
+        d.id = index; 
         
         d.date = parseDateString(d['Timestamp (YYYY-MM-DD HH:MM)']);
         d.amount = +d['Amount (ml)'] || 0;
@@ -128,7 +140,12 @@ d3.csv("data/drinking_data.csv").then(data => {
 
     const drinkSelect = d3.select("#drink-filter");
     drinkTypes.forEach(type => {
-        drinkSelect.append("option").text(type).attr("value", type);
+        // Look up the emoji from the dictionary we made earlier
+        const emoji = drinkEmojis[type] || defaultEmoji; 
+        
+        drinkSelect.append("option")
+            .text(`${type} ${emoji}`) 
+            .attr("value", type);     
     });
 
     const moodSelect = d3.select("#mood-filter");
@@ -188,26 +205,40 @@ function updateChart() {
     // BUBBLE ANIMATIONS (POUR & DRAIN)
     // ==========================================
 
-    // 1. Exit old elements: "Drain" them out the bottom of the chart
-    circles.exit()
+    // Use "text" elements with a specific class
+    const nodes = circlesGroup.selectAll("text.drink-emoji")
+        .data(filteredData, d => d.id); 
+
+    // 1. Exit old elements: "Drain" them out the bottom
+    nodes.exit()
         .transition().duration(500)
-        .attr("cy", height + 50) 
+        .attr("y", height + 50) 
         .attr("opacity", 0)
         .remove();
 
     // 2. Enter new elements: Start them off-screen at the top
-    const enterCircles = circles.enter()
-        .append("circle")
-        .attr("cx", d => currentXMode === "timeline" ? xScale(d.date) : xScale(d.timeOfDay))
-        .attr("cy", -50) // Start above the canvas!
-        .attr("r", d => rScale(d.amount)) // Start at full size to look like a falling drop
-        .attr("fill", d => colorScale(d.drinkType))
-        .attr("opacity", 0.8)
-        .attr("stroke", "#ffffff")
-        .attr("stroke-width", 1.5)
+    const enterNodes = nodes.enter()
+        .append("text")
+        .attr("class", "drink-emoji")
+        .text(d => drinkEmojis[d.drinkType] || defaultEmoji)
+        // Center the emoji directly on the coordinate
+        .attr("text-anchor", "middle")
+        .attr("dominant-baseline", "central")
+        // Use the radius scale to drive the font size!
+        .attr("font-size", d => `${rScale(d.amount) * 2}px`)
+        .attr("x", d => currentXMode === "timeline" ? xScale(d.date) : xScale(d.timeOfDay))
+        .attr("y", -50) // Start above the canvas
+        .attr("opacity", 0.9)
+        .style("cursor", "pointer")
+        .style("user-select", "none") // Prevents accidental text highlighting
         .style("pointer-events", "all")
+        // Tooltips
         .on("mouseover", (event, d) => {
-            d3.select(event.currentTarget).attr("stroke", "#333").attr("stroke-width", 2);
+            // Scale up slightly on hover for a nice effect
+            d3.select(event.currentTarget)
+              .attr("font-size", `${rScale(d.amount) * 2.5}px`)
+              .attr("opacity", 1);
+              
             tooltip.style("opacity", 1)
                 .html(`
                     <strong>${d.drinkType}</strong><br/>
@@ -221,28 +252,27 @@ function updateChart() {
             tooltip.style("left", (event.pageX + 15) + "px")
                    .style("top", (event.pageY - 20) + "px");
         })
-        .on("mouseout", (event) => {
-            d3.select(event.currentTarget).attr("stroke", "#ffffff").attr("stroke-width", 1.5);
+        .on("mouseout", (event, d) => {
+            // Return to normal size
+            d3.select(event.currentTarget)
+              .attr("font-size", `${rScale(d.amount) * 2}px`)
+              .attr("opacity", 0.9);
             tooltip.style("opacity", 0);
         });
 
-    // 3. Animate new circles dropping in (The "Pour" splash effect)
-    enterCircles.transition()
+    // 3. Animate new emojis dropping in
+    enterNodes.transition()
         .duration(1000)
-        .ease(d3.easeBounceOut) // This creates the splash/settle physics!
-        .attr("cy", d => yScale(d.amount));
+        .ease(d3.easeBounceOut)
+        .attr("y", d => yScale(d.amount));
 
-    // 4. Animate existing circles shifting left/right smoothly (e.g., changing axes)
-    circles.transition()
+    // 4. Animate existing emojis shifting smoothly
+    nodes.transition()
         .duration(800)
-        .attr("cx", d => currentXMode === "timeline" ? xScale(d.date) : xScale(d.timeOfDay))
-        .attr("cy", d => yScale(d.amount))
-        .attr("r", d => rScale(d.amount));
-        
-    svg.select(".brush").call(brush.move, null);
-    d3.select("#brush-volume").text("0 ml");
-    d3.select("#brush-details").text("No time range selected.");
-    
+        .attr("x", d => currentXMode === "timeline" ? xScale(d.date) : xScale(d.timeOfDay))
+        .attr("y", d => yScale(d.amount))
+        .attr("font-size", d => `${rScale(d.amount) * 2}px`);
+
 
     // Determine what category to group by based on the filter
     // If "All Drinks" is selected, show Top Drinks. Otherwise, show Top Moods.
@@ -267,6 +297,7 @@ function updateChart() {
     enterDrinkRows.append("td").attr("class", "row-count").style("color", "#666");
 
     const mergedDrinkRows = enterDrinkRows.merge(drinkRows);
+    mergedDrinkRows.order();
     mergedDrinkRows.select(".row-name").text(d => d.key);
     mergedDrinkRows.select(".row-count").text(d => d.value);
 
@@ -291,9 +322,9 @@ function updateChart() {
     enterMoodRows.append("td").attr("class", "row-count").style("color", "#666");
 
     const mergedMoodRows = enterMoodRows.merge(moodRows);
+    mergedMoodRows.order(); 
     mergedMoodRows.select(".row-name").text(d => d.key);
     mergedMoodRows.select(".row-count").text(d => d.value);
-
 } // <-- Closing bracket for updateChart()
 
 
@@ -303,7 +334,8 @@ function brushed(event) {
     if (!selection) {
         d3.select("#brush-volume").text("0 ml");
         d3.select("#brush-details").text("No time range selected.");
-        circlesGroup.selectAll("circle").attr("opacity", 0.8);
+        // Target the text elements to reset opacity
+        circlesGroup.selectAll("text.drink-emoji").attr("opacity", 0.9);
         return;
     }
 
@@ -312,14 +344,15 @@ function brushed(event) {
 
     let totalVolume = 0;
     
-    circlesGroup.selectAll("circle")
+    // Target the text elements for highlighting
+    circlesGroup.selectAll("text.drink-emoji")
         .attr("opacity", d => {
-            // Check the correct data property depending on the current mode
             const targetDate = currentXMode === "timeline" ? d.date : d.timeOfDay;
             const isSelected = targetDate >= dateRange[0] && targetDate <= dateRange[1];
             if (isSelected) totalVolume += d.amount;
-            return isSelected ? 0.9 : 0.2;
+            return isSelected ? 1 : 0.2; // 1 for fully visible, 0.2 for faded
         });
+
 
     d3.select("#brush-volume").text(`${totalVolume} ml`);
     
